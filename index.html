@@ -1,90 +1,588 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>한영 노래책</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한영의 노래책</title>
+
 <style>
-body{font-family:Arial,sans-serif;background:#121212;color:#fff;max-width:900px;margin:auto;padding:20px}
-h1{color:#ff6ec7}
-input{width:100%;padding:12px;font-size:16px;border-radius:8px;border:1px solid #555}
-table{width:100%;border-collapse:collapse;margin-top:20px}
-th,td{padding:10px;border-bottom:1px solid #333}
-th{background:#222}
-tr:hover{background:#1f1f1f}
-small{color:#bbb}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Pretendard", "Malgun Gothic", Arial, sans-serif;
+    background: #121212;
+    color: #ffffff;
+    max-width: 900px;
+    margin: auto;
+    padding: 24px 16px;
+}
+
+h1 {
+    color: #ff6ec7;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.description {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+#stats {
+    font-size: 13px;
+    color: #aaaaaa;
+    margin: 15px 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #1e1e1e;
+    color: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #ff6ec7;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #222;
+    color: #bbb;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.15s;
+}
+
+button:hover {
+    background: #333;
+}
+
+button.active {
+    background: #ff6ec7;
+    border-color: #ff6ec7;
+    color: #121212;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th, td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #303030;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #222;
+    font-size: 13px;
+    color: #ccc;
+}
+
+td {
+    font-size: 14px;
+}
+
+td:first-child {
+    width: 38%;
+    color: #bbbbbb;
+}
+
+tr:hover {
+    background: #1c1c1c;
+}
+
+.artist-group {
+    background: #1c1c1c;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.artist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background: #252525;
+    color: #ff6ec7;
+    font-weight: bold;
+}
+
+.artist-count {
+    color: #999;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.song-item {
+    padding: 13px 16px;
+    border-bottom: 1px solid #303030;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.song-item:last-child {
+    border-bottom: none;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 40px 0;
+}
+
+.footer {
+    margin-top: 30px;
+    padding: 18px 0;
+    border-top: 1px solid #333;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    th, td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+}
 </style>
 </head>
-<body>
-<h1>🎤 한영 노래책</h1>
-<p>검색창에 가수 또는 노래 제목을 입력하세요.</p>
-<input id="search" placeholder="예: 박효신 / 야생화">
-<table id="songs">
-<thead><tr><th>가수</th><th>노래</th><th>장르</th></tr></thead>
-<tbody>
 
-<tr><td>성시경</td><td>희재</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>너의 모든 순간</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>넌 감동이었어</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>내게 오는 길</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>외워두세요</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>차마</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>눈물편지</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>더 아름다워져</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>한번 더 이별</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>태양계</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>영원히</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>너는 나의 봄이다</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>나의 밤 나의 너</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>한번의 사랑</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>산책</td><td>발라드</td></tr
-<tr><td>성시경</td><td>아니면서</td><td>발라드</td></tr>
-<tr><td>성시경</td><td>선인장</td><td>발라드</td></tr>
-<tr><td>포지션</td><td>I Love You</td><td>발라드</td></tr>
-<tr><td>포지션</td><td>하루</td><td>발라드</td></tr>
-<tr><td>포지션</td><td>Blue Day</td><td>발라드</td></tr>
-<tr><td>SPAPA</td><td>참 다행이야</td><td>발라드</td></tr>
-<tr><td>임영웅</td><td>어느 60대 노부부 이야기</td><td>발라드</td></tr>
-<tr><td>임영웅</td><td>이제 나만 믿어요</td><td>발라드</td></tr>
-<tr><td>임영웅</td><td>사랑은 늘 도망가</td><td>발라드</td></tr>
-<tr><td>임영웅</td><td>천국보다 아름다운</td><td>발라드</td></tr>
-<tr><td>George Benson(조지 벤슨)</td><td>Nothing's Gonna Change My Love For You</td><td>재즈</td></tr>
-<tr><td>West Life(웨스트 라이프)</td><td>My love</td><td>팝</td></tr>
-<tr><td>김필</td><td>다시 사랑한다면</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>나무</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>우리의 밤을 외워요</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>아무렇지 않은 사람</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>가까운 듯 먼 그대여</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>명동콜링</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>꿈을 꿨어요</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>31</td><td>발라드</td></tr>
-<tr><td>카더가든</td><td>가까운 듯 먼 그대여</td><td>발라드</td></tr>
-<tr><td>이기찬</td><td>미인</td><td>발라드</td></tr>
-<tr><td>이기찬</td><td>감기</td><td>발라드</td></tr>
-<tr><td>이기찬</td><td>닮은 사람</td><td>발라드</td></tr>
-<tr><td>김동률</td><td>감사</td><td>발라드</td></tr>
-<tr><td>변진섭</td><td>숙녀에게</td><td>발라드</td></tr>
-<tr><td>안재욱</td><td>친구</td><td>발라드</td></tr>
-<tr><td>팀</td><td>사랑합니다</td><td>발라드</td></tr>
-<tr><td>데이먼스 이어</td><td>Yours</td><td>발라드</td></tr>
-<tr><td>스탠딩 에그</td><td>오래된 노래</td><td>발라드</td></tr>
-<tr><td>스탠딩 에그</td><td>Little Star</td><td>발라드</td></tr>
-<tr><td>넬(nell)</td><td>기억을 걷는 시간</td><td>발라드</td></tr>
-<tr><td>진원</td><td>고칠게</td><td>발라드</td></tr>
-<tr><td>하동균</td><td>내가 그댈</td><td>발라드</td></tr>
-<tr><td>너드커넥션</td><td>좋은 밤 좋은 꿈</td><td>발라드</td></tr>
-<tr><td>너드커넥션</td><td>그대만 있다면</td><td>발라드</td></tr> 
-</tbody>
-</table>
-<p><small>신청은 채팅에 /신청곡 가수-노래제목 형식으로 보내주세요.</small></p>
-<script>
-const s=document.getElementById('search');
-s.onkeyup=()=>{
- const f=s.value.toLowerCase();
- document.querySelectorAll('#songs tbody tr').forEach(r=>{
-   r.style.display=r.innerText.toLowerCase().includes(f)?'':'none';
- });
-}
+<body>
+
+<h1>🎤 한영의 노래책</h1>
+<p class="description">당신의 하루에 노래 한 곡.</p>
+
+<div id="stats"></div>
+
+<input
+    id="search"
+    type="search"
+    placeholder="가수 또는 노래 제목 검색"
+    autocomplete="off"
+    aria-label="노래 검색"
+>
+
+<div class="controls">
+    <button id="allButton" class="active">
+        전체 보기
+    </button>
+
+    <button id="groupButton">
+        가수별 보기
+    </button>
+</div>
+
+<select id="artistFilter" aria-label="가수 선택">
+    <option value="">모든 가수</option>
+</select>
+
+<div id="songList"></div>
+
+<div class="footer">
+    신청곡은 방송 채팅창에<br>
+    /신청곡 가수-노래제목<br><br>
+    H/Y · 노래의 맛
+</div>
+
+
+<!-- ========================================= -->
+<!-- 노래 추가 및 수정은 아래 부분에서만 하세요. -->
+<!-- 입력 방법 : 가수 | 노래제목 | 노래제목 -->
+<!-- 순서 상관없음 / 중복 자동 제거 -->
+<!-- ========================================= -->
+
+<script type="text/plain" id="songData">
+
+성시경 | 희재
+성시경 | 너의 모든 순간
+성시경 | 넌 감동이었어
+성시경 | 내게 오는 길
+성시경 | 외워두세요
+성시경 | 차마
+성시경 | 눈물편지
+성시경 | 더 아름다워져
+성시경 | 한번 더 이별
+성시경 | 태양계
+성시경 | 영원히
+성시경 | 너는 나의 봄이다
+성시경 | 나의 밤 나의 너
+성시경 | 한번의 사랑
+성시경 | 산책
+성시경 | 아니면서
+성시경 | 선인장
+
+포지션 | I Love You | 하루 | Blue Day
+
+SPAPA | 참 다행이야
+
+임영웅 | 어느 60대 노부부 이야기
+임영웅 | 이제 나만 믿어요
+임영웅 | 사랑은 늘 도망가
+임영웅 | 천국보다 아름다운
+
+George Benson(조지 벤슨) | Nothing's Gonna Change My Love For You
+
+West Life(웨스트 라이프) | My love
+
+김필 | 다시 사랑한다면
+
+카더가든 | 나무
+카더가든 | 우리의 밤을 외워요
+카더가든 | 아무렇지 않은 사람
+카더가든 | 가까운 듯 먼 그대여
+카더가든 | 명동콜링
+카더가든 | 꿈을 꿨어요
+카더가든 | 31
+
+이기찬 | 미인 | 감기 | 닮은 사람
+
+김동률 | 감사
+
+변진섭 | 숙녀에게
+
+안재욱 | 친구
+
+팀 | 사랑합니다
+
+데이먼스 이어 | Yours
+
+스탠딩 에그 | 오래된 노래 | Little Star
+
+넬(nell) | 기억을 걷는 시간
+
+진원 | 고칠게
+
+하동균 | 내가 그댈
+
+너드커넥션 | 좋은 밤 좋은 꿈 | 그대만 있다면
+
+
 </script>
+
+<!-- ========================================= -->
+<!-- 노래 추가 구간 끝 -->
+<!-- 아래 코드는 수정하지 않아도 됩니다. -->
+<!-- ========================================= -->
+
+
+<script>
+
+const normalize = text =>
+    text.normalize("NFKC")
+        .toLowerCase()
+        .replace(/\s+/g, "");
+
+const collator = new Intl.Collator("ko", {
+    numeric: true,
+    sensitivity: "base"
+});
+
+const songs = [];
+const duplicateCheck = new Set();
+const artistNames = new Map();
+
+const rawData =
+    document.getElementById("songData").textContent;
+
+rawData.split(/\r?\n/).forEach(line => {
+
+    line = line.trim();
+
+    if (!line || line.startsWith("//")) return;
+
+    const parts = line
+        .split("|")
+        .map(text => text.trim())
+        .filter(Boolean);
+
+    if (parts.length < 2) return;
+
+    const artistKey = normalize(parts[0]);
+
+    if (!artistNames.has(artistKey)) {
+        artistNames.set(artistKey, parts[0]);
+    }
+
+    const artist = artistNames.get(artistKey);
+
+    parts.slice(1).forEach(title => {
+
+        const key = JSON.stringify([
+            artistKey,
+            normalize(title)
+        ]);
+
+        if (duplicateCheck.has(key)) return;
+
+        duplicateCheck.add(key);
+
+        songs.push({
+            artist: artist,
+            title: title
+        });
+
+    });
+
+});
+
+
+// 가수 및 노래 제목 자동 가나다순 정렬
+
+songs.sort((a, b) =>
+    collator.compare(a.artist, b.artist) ||
+    collator.compare(a.title, b.title)
+);
+
+
+// 가수 목록 자동 생성
+
+const artists = [...new Set(
+    songs.map(song => song.artist)
+)].sort(collator.compare);
+
+const artistFilter =
+    document.getElementById("artistFilter");
+
+artists.forEach(artist => {
+
+    const option = document.createElement("option");
+
+    option.value = artist;
+    option.textContent = artist;
+
+    artistFilter.appendChild(option);
+
+});
+
+
+// 화면 구성
+
+const search = document.getElementById("search");
+const songList = document.getElementById("songList");
+const stats = document.getElementById("stats");
+
+const allButton =
+    document.getElementById("allButton");
+
+const groupButton =
+    document.getElementById("groupButton");
+
+let viewMode = "all";
+
+
+function renderSongs() {
+
+    const keywords = search.value
+        .trim()
+        .split(/[\s/]+/)
+        .map(normalize)
+        .filter(Boolean);
+
+    const selectedArtist = artistFilter.value;
+
+    const filtered = songs.filter(song => {
+
+        const text = normalize(
+            song.artist + " " + song.title
+        );
+
+        const searchMatch = keywords.every(
+            keyword => text.includes(keyword)
+        );
+
+        const artistMatch =
+            !selectedArtist ||
+            song.artist === selectedArtist;
+
+        return searchMatch && artistMatch;
+
+    });
+
+    stats.textContent =
+        `전체 가수 ${artists.length}팀 · 등록곡 ${songs.length}곡` +
+        (filtered.length !== songs.length
+            ? ` · 검색 결과 ${filtered.length}곡`
+            : "");
+
+    songList.replaceChildren();
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+        empty.textContent = "검색 결과가 없습니다.";
+
+        songList.appendChild(empty);
+
+        return;
+
+    }
+
+
+    // 전체 보기
+
+    if (viewMode === "all") {
+
+        const table = document.createElement("table");
+
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>가수</th>
+                    <th>노래 제목</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+
+        filtered.forEach(song => {
+
+            const row = tbody.insertRow();
+
+            row.insertCell().textContent = song.artist;
+            row.insertCell().textContent = song.title;
+
+        });
+
+        songList.appendChild(table);
+
+    }
+
+
+    // 가수별 보기
+
+    else {
+
+        const groups = new Map();
+
+        filtered.forEach(song => {
+
+            if (!groups.has(song.artist)) {
+                groups.set(song.artist, []);
+            }
+
+            groups.get(song.artist).push(song.title);
+
+        });
+
+        groups.forEach((titles, artist) => {
+
+            const group = document.createElement("div");
+
+            group.className = "artist-group";
+
+            const header = document.createElement("div");
+
+            header.className = "artist-header";
+
+            const name = document.createElement("span");
+
+            name.textContent = artist;
+
+            const count = document.createElement("span");
+
+            count.className = "artist-count";
+            count.textContent = `${titles.length}곡`;
+
+            header.append(name, count);
+
+            group.appendChild(header);
+
+            titles.forEach(title => {
+
+                const item = document.createElement("div");
+
+                item.className = "song-item";
+                item.textContent = title;
+
+                group.appendChild(item);
+
+            });
+
+            songList.appendChild(group);
+
+        });
+
+    }
+
+}
+
+
+// 버튼 작동
+
+function setView(mode) {
+
+    viewMode = mode;
+
+    allButton.classList.toggle(
+        "active", mode === "all"
+    );
+
+    groupButton.classList.toggle(
+        "active", mode === "group"
+    );
+
+    allButton.setAttribute(
+        "aria-pressed", mode === "all"
+    );
+
+    groupButton.setAttribute(
+        "aria-pressed", mode === "group"
+    );
+
+    renderSongs();
+
+}
+
+allButton.addEventListener("click", () => {
+    setView("all");
+});
+
+groupButton.addEventListener("click", () => {
+    setView("group");
+});
+
+search.addEventListener("input", renderSongs);
+
+artistFilter.addEventListener("change", renderSongs);
+
+setView("all");
+
+</script>
+
 </body>
 </html>
